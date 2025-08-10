@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Đăng nhập</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Đăng nhập</h1>
+    </header>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="contact.html">Liên hệ</a>
+      <a href="cart.html">Giỏ hàng</a>
+      <a href="login.html">Đăng nhập</a>
+      <a href="register.html">Đăng ký</a>
+    </nav>
+    <div class="container">
+      <form onsubmit="return validateLoginForm()">
+        <label>Tên đăng nhập:</label>
+        <input type="text" id="loginUsername" />
+        <label>Mật khẩu:</label>
+        <input type="password" id="loginPassword" />
+        <button type="submit">Đăng nhập</button>
+      </form>
+    </div>
+  </body>
+</html>

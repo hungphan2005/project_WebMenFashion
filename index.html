@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Shop Thời Trang Nam</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js"></script>
+    <style>
+      /* Thanh filter */
+      .filter-bar {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        border-bottom: 1px solid #000;
+        padding: 10px;
+      }
+      .filter-bar select {
+        padding: 5px;
+      }
+      .filter-bar div {
+        position: relative;
+        cursor: pointer;
+      }
+      .filter-bar div::after {
+        content: "▼";
+        font-size: 10px;
+        margin-left: 5px;
+      }
+      /* Danh sách sản phẩm */
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        padding: 20px;
+        text-align: center;
+      }
+      .product {
+        border: 1px solid #ddd;
+        padding: 10px;
+        position: relative;
+      }
+      .new-arrival {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: black;
+        color: white;
+        padding: 2px 5px;
+        font-size: 12px;
+      }
+      .product img {
+        max-width: 100%;
+        height: auto;
+      }
+      .price {
+        font-weight: bold;
+        margin: 10px 0;
+      }
+      button {
+        padding: 8px 12px;
+        background: #000;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #444;
+      }
+    </style>
+  </head>
+  <body onload="showUser()">
+    <header>
+      <h1>Shop Thời Trang Nam</h1>
+    </header>
+
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="contact.html">Liên hệ</a>
+      <a href="cart.html">Giỏ hàng</a>
+      <a href="profile.html">Hồ sơ</a>
+      <span id="loginLink"><a href="login.html">Đăng nhập</a></span>
+      <span id="registerLink"><a href="register.html">Đăng ký</a></span>
+    </nav>
+
+    <!-- Thanh lọc sản phẩm -->
+    <div class="filter-bar">
+      <div class="dropdown" id="priceDropdown">
+        <div class="dropdown-title">Lọc giá</div>
+        <div class="dropdown-content">
+          <label
+            ><input type="radio" name="price" value="0-100000" /> Giá dưới
+            100.000đ</label
+          >
+          <label
+            ><input type="radio" name="price" value="100000-200000" /> 100.000đ
+            - 200.000đ</label
+          >
+          <label
+            ><input type="radio" name="price" value="200000-300000" /> 200.000đ
+            - 300.000đ</label
+          >
+          <label
+            ><input type="radio" name="price" value="300000-500000" /> 300.000đ
+            - 500.000đ</label
+          >
+          <label
+            ><input type="radio" name="price" value="500000-999999999" /> Giá
+            trên 500.000đ</label
+          >
+        </div>
+      </div>
+
+      <!-- Loại -->
+      <div class="dropdown" id="typeDropdown">
+        <div class="dropdown-title">Loại</div>
+        <div class="dropdown-content">
+          <label><input type="checkbox" name="type" value="áo" /> Áo</label>
+          <label><input type="checkbox" name="type" value="quần" /> Quần</label>
+          <label
+            ><input type="checkbox" name="type" value="phụ kiện" /> Phụ
+            kiện</label
+          >
+        </div>
+      </div>
+      <!-- Kích thước -->
+      <div class="dropdown" id="sizeDropdown">
+        <div class="dropdown-title">Kích thước</div>
+        <div class="dropdown-content">
+          <label><input type="checkbox" name="size" value="S" /> S</label>
+          <label><input type="checkbox" name="size" value="M" /> M</label>
+          <label><input type="checkbox" name="size" value="L" /> L</label>
+          <label><input type="checkbox" name="size" value="XL" /> XL</label>
+        </div>
+      </div>
+      <!-- Màu sắc -->
+      <div class="dropdown" id="colorDropdown">
+        <div class="dropdown-title">Màu sắc</div>
+        <div class="dropdown-content">
+          <label><input type="checkbox" name="color" value="đỏ" /> Đỏ</label>
+          <label><input type="checkbox" name="color" value="đen" /> Đen</label>
+          <label
+            ><input type="checkbox" name="color" value="xanh" /> Xanh</label
+          >
+          <label
+            ><input type="checkbox" name="color" value="trắng" /> Trắng</label
+          >
+        </div>
+      </div>
+      <select>
+        <option>Thứ tự</option>
+        <option>Mới nhất</option>
+        <option>Giá tăng dần</option>
+        <option>Giá giảm dần</option>
+      </select>
+    </div>
+
+    <!-- Tiêu đề danh sách sản phẩm -->
+    <h2 class="product-title">TẤT CẢ SẢN PHẨM</h2>
+
+    <!-- Danh sách sản phẩm -->
+    <div class="product-grid">
+      <div class="product">
+        <span class="new-arrival">New arrival</span>
+        <img src="image/khăn_red.jpg" alt="Khăn đỏ" />
+        <p>DIRTYCOINS LOGO RED WOOL K...</p>
+        <p class="price">650.000đ</p>
+        <button onclick="addToCart('DIRTYCOINS LOGO RED WOOL', 650000)">
+          Thêm vào giỏ
+        </button>
+      </div>
+
+      <div class="product">
+        <span class="new-arrival">New arrival</span>
+        <img src="image/khăn_black.jpg" alt="Khăn đen" />
+        <p>DIRTYCOINS LOGO BLACK WOOL...</p>
+        <p class="price">650.000đ</p>
+        <button onclick="addToCart('DIRTYCOINS LOGO BLACK WOOL', 650000)">
+          Thêm vào giỏ
+        </button>
+      </div>
+
+      <div class="product">
+        <span class="new-arrival">New arrival</span>
+        <img src="image/ao_soccer.jpg" alt="Áo soccer" />
+        <p>SOCCER JERSEY DICO SEVEN RED...</p>
+        <p class="price">520.000đ</p>
+        <button onclick="addToCart('SOCCER JERSEY DICO SEVEN RED', 520000)">
+          Thêm vào giỏ
+        </button>
+      </div>
+
+      <div class="product">
+        <span class="new-arrival">New arrival</span>
+        <img src="image/op_lung.jpg" alt="Ốp lưng" />
+        <p>MATTE DIRTYCOINS LOGO TYPE G...</p>
+        <p class="price">125.000đ</p>
+        <button onclick="addToCart('MATTE DIRTYCOINS LOGO TYPE G', 125000)">
+          Thêm vào giỏ
+        </button>
+      </div>
+    </div>
+  </body>
+</html>

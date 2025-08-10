@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Giỏ hàng</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js"></script>
+  </head>
+  <body onload="showUser(); loadCart()">
+    <header>
+      <h1>Giỏ hàng của tôi</h1>
+    </header>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="contact.html">Liên hệ</a>
+      <a href="cart.html">Giỏ hàng</a>
+      <a href="profile.html">Thông tin</a>
+      <span id="loginLink"><a href="login.html">Đăng nhập</a></span>
+      <span id="registerLink"><a href="register.html">Đăng ký</a></span>
+    </nav>
+
+    <!-- Danh sách sản phẩm -->
+    <div class="container" id="cartItems"></div>
+    <p id="cartTotal" style="font-weight: bold; margin-top: 10px"></p>
+
+    <!-- Form thanh toán -->
+    <div class="checkout-wrapper">
+      <h3>Thông tin thanh toán</h3>
+      <form id="checkoutForm">
+        <label>Họ và tên:</label>
+        <input type="text" id="name" required />
+
+        <label>Số điện thoại:</label>
+        <input type="tel" id="phone" required pattern="[0-9]{10,11}" />
+
+        <label>Địa chỉ:</label>
+        <input type="text" id="address" required />
+
+        <label>Email:</label>
+        <input type="email" id="email" required />
+
+        <button type="submit">Thanh toán</button>
+      </form>
+    </div>
+
+    <script>
+      // Hiển thị tổng tiền
+      function loadCart() {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let container = document.getElementById("cartItems");
+        let total = 0;
+        container.innerHTML = "";
+
+        if (cart.length === 0) {
+          container.innerHTML = "<p>Giỏ hàng trống.</p>";
+          return;
+        }
+
+        cart.forEach((item, index) => {
+          let itemTotal = item.price * item.quantity;
+          total += itemTotal;
+          container.innerHTML += `
+            <div>
+              ${item.name} - ${item.price.toLocaleString()}đ x ${item.quantity} 
+              <button onclick="removeFromCart(${index})">Xóa</button>
+            </div>
+          `;
+        });
+
+        document.getElementById(
+          "cartTotal"
+        ).innerText = `Tổng: ${total.toLocaleString()}đ`;
+      }
+
+      // Xử lý thanh toán
+      document
+        .getElementById("checkoutForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          let name = document.getElementById("name").value.trim();
+          let phone = document.getElementById("phone").value.trim();
+          let address = document.getElementById("address").value.trim();
+          let email = document.getElementById("email").value.trim();
+
+          if (!name || !phone || !address || !email) {
+            alert("Vui lòng nhập đầy đủ thông tin!");
+            return;
+          }
+
+          if (!/^\d{10,11}$/.test(phone)) {
+            alert("Số điện thoại không hợp lệ!");
+            return;
+          }
+
+          alert(
+            `Cảm ơn ${name} đã đặt hàng!\nChúng tôi sẽ giao hàng đến: ${address}`
+          );
+          localStorage.removeItem("cart"); // Xóa giỏ hàng
+          window.location.href = "index.html"; // Quay lại trang chủ
+        });
+    </script>
+  </body>
+</html>
