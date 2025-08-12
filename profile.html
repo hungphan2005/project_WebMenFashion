@@ -4,16 +4,95 @@
     <meta charset="UTF-8" />
     <title>Hồ sơ cá nhân</title>
     <link rel="stylesheet" href="style.css" />
-    <script src="script.js"></script>
+    <script>
+      function loadProfile() {
+        const profileContainer = document.getElementById("profileContainer");
+        const phone = localStorage.getItem("phone") || "Chưa có";
+        const address = localStorage.getItem("address") || "Chưa có";
+
+        profileContainer.innerHTML = `
+          <h2>Thông tin cá nhân</h2>
+          <p><strong>Số điện thoại:</strong> ${phone}</p>
+          <p><strong>Địa chỉ:</strong> ${address}</p>
+          <hr>
+          <h3>Cập nhật thông tin</h3>
+          <form id="updateForm">
+            <label>Số điện thoại:</label><br>
+            <input type="text" id="phone" placeholder="Nhập số điện thoại" value="${
+              phone !== "Chưa có" ? phone : ""
+            }" /><br><br>
+            <label>Địa chỉ:</label><br>
+            <input type="text" id="address" placeholder="Nhập địa chỉ" value="${
+              address !== "Chưa có" ? address : ""
+            }" /><br><br>
+            <button type="submit">Lưu thông tin</button>
+          </form>
+        `;
+
+        document
+          .getElementById("updateForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            const newPhone = document.getElementById("phone").value;
+            const newAddress = document.getElementById("address").value;
+
+            localStorage.setItem("phone", newPhone);
+            localStorage.setItem("address", newAddress);
+
+            alert("Cập nhật thông tin thành công!");
+            loadProfile();
+          });
+      }
+    </script>
   </head>
-  <body onload="showUser(); loadProfile()">
+  <body onload="loadProfile()">
     <header>
+      <img src="image/logo_btec.png" alt="BTEC Logo" class="logo" />
       <h1>Hồ sơ cá nhân</h1>
     </header>
+    <style>
+      .logo {
+        height: 60px;
+        vertical-align: middle;
+        margin-right: 10px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+      }
+      .container {
+        max-width: 500px;
+        margin: auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      input {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      button {
+        padding: 10px 15px;
+        background: #28a745; /* Màu lục */
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #218838; /* Màu lục đậm khi hover */
+      }
+    </style>
+
     <nav>
       <a href="index.html">Trang chủ</a>
       <a href="contact.html">Liên hệ</a>
       <a href="cart.html">Giỏ hàng</a>
+      <a href="profile.html">Thông Tin</a>
       <span id="loginLink"><a href="login.html">Đăng nhập</a></span>
       <span id="registerLink"><a href="register.html">Đăng ký</a></span>
     </nav>

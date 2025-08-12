@@ -248,3 +248,64 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 });
+document.addEventListener("DOMContentLoaded", function () {
+  const products = document.querySelectorAll(".product");
+
+  function filterProducts() {
+    const selectedPrice = document.querySelector(
+      'input[name="price"]:checked'
+    )?.value;
+    const selectedTypes = [
+      ...document.querySelectorAll('input[name="type"]:checked'),
+    ].map((cb) => cb.value);
+    const selectedSizes = [
+      ...document.querySelectorAll('input[name="size"]:checked'),
+    ].map((cb) => cb.value);
+    const selectedColors = [
+      ...document.querySelectorAll('input[name="color"]:checked'),
+    ].map((cb) => cb.value);
+
+    products.forEach((product) => {
+      let show = true;
+
+      // Lọc theo giá
+      if (selectedPrice) {
+        const [min, max] = selectedPrice.split("-").map(Number);
+        const price = parseInt(
+          product.querySelector(".price").textContent.replace(/\D/g, "")
+        );
+        if (price < min || price > max) show = false;
+      }
+
+      // Lọc theo loại
+      if (
+        selectedTypes.length &&
+        !selectedTypes.includes(product.dataset.type)
+      ) {
+        show = false;
+      }
+
+      // Lọc theo kích thước
+      if (
+        selectedSizes.length &&
+        !selectedSizes.includes(product.dataset.size)
+      ) {
+        show = false;
+      }
+
+      // Lọc theo màu
+      if (
+        selectedColors.length &&
+        !selectedColors.includes(product.dataset.color)
+      ) {
+        show = false;
+      }
+
+      product.style.display = show ? "block" : "none";
+    });
+  }
+
+  document.querySelectorAll(".dropdown-content input").forEach((input) => {
+    input.addEventListener("change", filterProducts);
+  });
+});

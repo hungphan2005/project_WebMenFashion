@@ -70,8 +70,21 @@
   </head>
   <body onload="showUser()">
     <header>
+      <img src="image/logo_btec.png" alt="BTEC Logo" class="logo" />
       <h1>Shop Thời Trang Nam</h1>
     </header>
+    <style>
+      .logo {
+        height: 60px;
+        vertical-align: middle;
+        margin-right: 10px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+      }
+    </style>
 
     <nav>
       <a href="index.html">Trang chủ</a>
@@ -159,7 +172,12 @@
 
     <!-- Danh sách sản phẩm -->
     <div class="product-grid">
-      <div class="product">
+      <div
+        class="product"
+        data-type="phụ kiện"
+        data-size="free"
+        data-color="đỏ"
+      >
         <span class="new-arrival">New arrival</span>
         <img src="image/khăn_red.jpg" alt="Khăn đỏ" />
         <p>DIRTYCOINS LOGO RED WOOL K...</p>
@@ -169,7 +187,12 @@
         </button>
       </div>
 
-      <div class="product">
+      <div
+        class="product"
+        data-type="phụ kiện"
+        data-size="free"
+        data-color="đen"
+      >
         <span class="new-arrival">New arrival</span>
         <img src="image/khăn_black.jpg" alt="Khăn đen" />
         <p>DIRTYCOINS LOGO BLACK WOOL...</p>
@@ -179,7 +202,7 @@
         </button>
       </div>
 
-      <div class="product">
+      <div class="product" data-type="áo" data-size="L" data-color="đỏ">
         <span class="new-arrival">New arrival</span>
         <img src="image/ao_soccer.jpg" alt="Áo soccer" />
         <p>SOCCER JERSEY DICO SEVEN RED...</p>
@@ -188,8 +211,139 @@
           Thêm vào giỏ
         </button>
       </div>
-
-      <div class="product">
+      <div
+        class="product"
+        data-type="phụ kiện"
+        data-size="free"
+        data-color="đỏ"
+      >
+        <span class="new-arrival">New arrival</span>
+        <img src="image/op_lung_do.jpg" alt="Ốp lưng Đỏ" />
+        <p>DirtyCoins GraffiStar Red Iphone Case</p>
+        <p class="price">130.000đ</p>
+        <button
+          onclick="addToCart('DirtyCoins GraffiStar Red Iphone Case', 130000)"
+        >
+          Thêm vào giỏ
+        </button>
+      </div>
+      <div
+        class="product"
+        data-type="phụ kiện"
+        data-size="free"
+        data-color="Trắng"
+      >
+        <span class="new-arrival">New arrival</span>
+        <img src="image/op_lung_trang.jpg" alt="Ốp Lưng Trắng" />
+        <p>Matte Big Y Logo Brown Iphone Case</p>
+        <p class="price">130.000đ</p>
+        <button
+          onclick="addToCart('Matte Big Y Logo Brown Iphone Case', 130000)"
+        >
+          Thêm vào giỏ
+        </button>
+      </div>
+      <div class="product" data-type="áo" data-size="XL" data-color="trắng">
+        <span class="new-arrival">New arrival</span>
+        <img src="image/ao_polo_trang.jpg" alt="Áo polo Trắng" />
+        <p>Knit Polo Premium Garment White Green</p>
+        <p class="price">6690.000đ</p>
+        <button
+          onclick="addToCart('Knit Polo Premium Garment White Green', 690000)"
+        >
+          Thêm vào giỏ
+        </button>
+      </div>
+      <div class="product" data-type="áo" data-size="M" data-color="trắng">
+        <span class="new-arrival">New arrival</span>
+        <img src="image/ao_hinh_ngua.jpg" alt="Áo Hình Ngựa" />
+        <p>DirtyCoins Wild West Fade Relaxed Tan</p>
+        <p class="price">490.000đ</p>
+        <button
+          onclick="addToCart('DirtyCoins Wild West Fade Relaxed Tan', 490000)"
+        >
+          Thêm vào giỏ
+        </button>
+      </div>
+      <div class="product" data-type="áo" data-size="XL" data-color="đỏ">
+        <span class="new-arrival">New arrival</span>
+        <img src="image/ao_do_oto.jpg" alt="Áo Đỏ Oto" />
+        <p>DirtyCoins Hustling Boxy T-Shirt Red</p>
+        <p class="price">490.000đ</p>
+        <button
+          onclick="addToCart('DirtyCoins Hustling Boxy T-Shirt Red', 439000)"
+        >
+          Thêm vào giỏ
+        </button>
+      </div>
+      <div class="product" data-type="áo" data-size="L" data-color="Trắng">
+        <span class="new-arrival">New arrival</span>
+        <img src="image/ao_somi_coc.jpg" alt="Áo Sơ Mi" />
+        <p>Resort Cuban Shirt Cream</p>
+        <p class="price">479.000đ</p>
+        <button onclick="addToCart('Resort Cuban Shirt Cream', 479000)">
+          Thêm vào giỏ
+        </button>
+      </div>
+      <div class="product" data-type="quần" data-size="XL" data-color="đỏ">
+        <span class="new-arrival">New arrival</span>
+        <img src="image/quan_short_do.jpg" alt="Áo short Đỏ" />
+        <p>DirtyCoins Curve Ripstop Shorts Red</p>
+        <p class="price">445.000đ</p>
+        <button
+          onclick="addToCart('SDirtyCoins Curve Ripstop Shorts Red', 445000)"
+        >
+          Thêm vào giỏ
+        </button>
+      </div>
+      <div class="product" data-type="quần" data-size="L" data-color="xanh">
+        <span class="new-arrival">New arrival</span>
+        <img src="image/quan_short_blue.jpg" alt="Áo Short Blue" />
+        <p>Dico Printed Ripstop Shorts Blue</p>
+        <p class="price">429.000đ</p>
+        <button onclick="addToCart('Dico Printed Ripstop Shorts Blue', 429000)">
+          Thêm vào giỏ
+        </button>
+      </div>
+      <div class="product" data-type="quần" data-size="M" data-color="Đen">
+        <span class="new-arrival">New arrival</span>
+        <img src="image/quan_short_black.jpg" alt="Áo Short Black" />
+        <p>DirtyCoins Curve Ripstop Shorts Black</p>
+        <p class="price">445.000đ</p>
+        <button
+          onclick="addToCart('DirtyCoins Curve Ripstop Shorts Black', 445000)"
+        >
+          Thêm vào giỏ
+        </button>
+      </div>
+      <div class="product" data-type="áo" data-size="XL" data-color="Đen">
+        <span class="new-arrival">New arrival</span>
+        <img src="image/ao_khoac_den.jpg" alt="Áo Khoác Đen" />
+        <p>DirtyCoins Underdogs Zipped Hoodie Black</p>
+        <p class="price">720.000đ</p>
+        <button
+          onclick="addToCart('DirtyCoins Underdogs Zipped Hoodie Black', 720000)"
+        >
+          Thêm vào giỏ
+        </button>
+      </div>
+      <div class="product" data-type="quần" data-size="L" data-color="Đen">
+        <span class="new-arrival">New arrival</span>
+        <img src="image/quan_short_black2.jpg" alt="Áo Short Black2" />
+        <p>DirtyCoins Underdogs Nylon Shorts Black</p>
+        <p class="price">499.000đ</p>
+        <button
+          onclick="addToCart('DirtyCoins Underdogs Nylon Shorts Black', 499000)"
+        >
+          Thêm vào giỏ
+        </button>
+      </div>
+      <div
+        class="product"
+        data-type="phụ kiện"
+        data-size="free"
+        data-color="xanh"
+      >
         <span class="new-arrival">New arrival</span>
         <img src="image/op_lung.jpg" alt="Ốp lưng" />
         <p>MATTE DIRTYCOINS LOGO TYPE G...</p>
@@ -199,5 +353,103 @@
         </button>
       </div>
     </div>
+    <footer
+      style="
+        background: #f8f8f8;
+        padding: 30px 50px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        font-family: sans-serif;
+      "
+    >
+      <!-- Cột 1 -->
+      <div style="flex: 1; min-width: 250px">
+        <h3>Hệ Thống Cửa Hàng</h3>
+        <p><b>Chi Nhánh Hồ Chí Minh</b></p>
+        <p>
+          <b>Phường Sài Gòn</b> - The New Playground, Tầng B1 Vincom Center Đồng
+          Khởi, 72 Lê Thánh Tôn.
+        </p>
+        <p>
+          <b>Phường An Lạc</b> - Tầng 1 TTTM Aeon Mall Bình Tân, số 1 đường số
+          17A.
+        </p>
+        <p>
+          <b>Phường Long Bình</b> - Tầng 2 TTTM Vincom Mega Mall Grand Park.
+        </p>
+        <p><b>Phường Hòa Hưng</b> - 561 Sư Vạn Hạnh.</p>
+        <p><b>Phường Cầu Ông Lãnh</b> - 160 Nguyễn Cư Trinh.</p>
+        <p><b>Phường Sài Gòn</b> - The New Playground 26 Lý Tự Trọng.</p>
+        <p><b>Phường Gò Vấp</b> - 326 Quang Trung.</p>
+        <p><b>Phường Thủ Dầu Một</b> - 28 Yersin.</p>
+
+        <p><b>Chi Nhánh Đồng Nai</b></p>
+        <p><b>Phường Tam Hiệp</b> - 151A Phan Trung.</p>
+
+        <p><b>Chi Nhánh Cần Thơ</b></p>
+        <p><b>Phường Ninh Kiều</b> - 52 Mậu Thân.</p>
+
+        <p><b>Chi Nhánh Hà Nội</b></p>
+        <p>
+          <b>Phường Dương Nội</b> - Tầng 2 TTTM Aeon Mall Hà Đông Khu dân cư
+          Hoàng Văn Thụ.
+        </p>
+
+        <p><b>Chi Nhánh Hải Phòng</b></p>
+        <p>
+          <b>Phường An Biên</b> - Tầng 2 TTTM Aeon Mall Hải Phòng Lê Chân số 10
+          Võ Nguyên Giáp.
+        </p>
+
+        <p>0933 800 190 - 1900252557</p>
+        <p>csteamdc@gmail.com</p>
+      </div>
+
+      <!-- Cột 2 -->
+      <div style="flex: 0.5; min-width: 200px">
+        <h3>Mạng Xã Hội</h3>
+        <p>
+          <a href="#"
+            ><img
+              src="image/facebook.jpg"
+              style="width: 30px; margin-right: 10px"
+          /></a>
+          <a href="#"
+            ><img
+              src="image/youtube.jpg"
+              style="width: 30px; margin-right: 10px"
+          /></a>
+          <a href="#"><img src="image/instagram.jpg" style="width: 30px" /></a>
+        </p>
+
+        <h3>Chính Sách</h3>
+        <ul style="list-style: none; padding: 0">
+          <li>Chính sách bảo mật</li>
+          <li>FAQ</li>
+          <li>Chính sách Thẻ Thành viên</li>
+          <li>Chính sách Bảo hành & Đổi trả</li>
+          <li>Chính sách giao hàng hỏa tốc</li>
+        </ul>
+      </div>
+
+      <!-- Cột 3 -->
+      <div style="flex: 1; min-width: 250px">
+        <h3>Fanpage</h3>
+        <!-- Chèn iframe Facebook Page nếu muốn -->
+        <div
+          style="
+            width: 100%;
+            height: 200px;
+            background: #eaeaea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          Fanpage Placeholder
+        </div>
+      </div>
+    </footer>
   </body>
 </html>
